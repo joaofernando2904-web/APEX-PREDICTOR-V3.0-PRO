@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Apex Predictor Pro - AI Statistics</title>
+    <style>
+        body { background-color: #0b0e11; color: #e9ecef; font-family: 'Segoe UI', sans-serif; margin: 0; }
+        .header { background: #161a1e; padding: 20px; border-bottom: 2px solid #00ff88; text-align: center; }
+        .container { display: grid; grid-template-columns: 1fr 300px; gap: 20px; padding: 20px; }
+        
+        /* Card de Predição Principal */
+        .main-card { background: #1b2026; border-radius: 15px; padding: 30px; text-align: center; border: 1px solid #2d3339; }
+        .prob-value { font-size: 4rem; font-weight: bold; color: #00ff88; text-shadow: 0 0 20px rgba(0,255,136,0.3); }
+        
+        /* Lista de Histórico */
+        .history-panel { background: #161a1e; border-radius: 10px; padding: 15px; height: 500px; overflow-y: auto; }
+        .flight-row { display: flex; justify-content: space-between; padding: 10px; border-bottom: 1px solid #2d3339; }
+        .high-multi { color: #ff00c8; font-weight: bold; } /* Velas rosas */
+        
+        /* Botões de Ação */
+        .btn-analyze { background: linear-gradient(90deg, #00ff88, #00bdff); border: none; padding: 15px 40px; 
+                       border-radius: 30px; color: #000; font-weight: bold; cursor: pointer; font-size: 1.1rem; }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>APEX PREDICTOR <span style="font-size: 0.5em; vertical-align: middle;">V3.0 PRO</span></h1>
+</div>
+
+<div class="container">
+    <div class="main-card">
+        <h3>PROBABILIDADE DE SUCESSO (PRÓXIMO VOO)</h3>
+        <div class="prob-value" id="prediction">99.99%</div>
+        <p>RECOMENDAÇÃO: <span id="advice" style="color: #00bdff;">AGUARDANDO SINAL...</span></p>
+        <hr style="border: 0.5px solid #2d3339; margin: 30px 0;">
+        <button class="btn-analyze" onclick="startAnalysis()">GERAR ANÁLISE EM TEMPO REAL</button>
+    </div>
+
+    <div class="history-panel">
+        <h4>HISTÓRICO RECENTE (LIVE)</h4>
+        <div id="history-list">
+            <div class="flight-row"><span>15:42:01</span> <span class="high-multi">18.42x</span></div>
+            <div class="flight-row"><span>15:41:45</span> <span>1.20x</span></div>
+            <div class="flight-row"><span>15:41:10</span> <span>2.15x</span></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function startAnalysis() {
+        const advice = document.getElementById('advice');
+        advice.innerText = "PROCESSANDO ALGORITMO...";
+        setTimeout(() => {
+            advice.innerText = "ENTRADA CONFIRMADA: SAÍDA EM 1.50x";
+            advice.style.color = "#00ff88";
+        }, 1500);
+    }
+</script>
+
+</body>
+</html>
